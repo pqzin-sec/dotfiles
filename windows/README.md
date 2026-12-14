@@ -48,7 +48,7 @@ Etapas opcionais podem ser puladas: `-SkipPackages`, `-SkipTools`, `-SkipModules
 | `powershell/` | Perfil, PATH, funções, aliases e tema Oh My Posh |
 | `terminal/` | Fragmento com perfil Dotfiles, cores Dracula e transparência |
 | `assets/wallpaper.gif` | GIF do Windows Terminal |
-| `tools/` | Instalação via pipx da lista compartilhada `../tools/tools.txt` |
+| `tools/` | Instalação via pipx da lista própria do Windows |
 | `vscode/` | Ajustes Windows sobre as preferências e extensões compartilhadas |
 
 O prompt usa **Oh My Posh** com tema versionado, caminho, usuário, computador, branch, mudanças no Git e falhas de comandos. O **PSReadLine** fornece realce de sintaxe, sugestões do histórico, Tab com menu e pesquisa com as setas. A fonte **Hack Nerd Font** é instalada por usuário pelo Oh My Posh.
@@ -105,7 +105,7 @@ $env:DOTFILES_OVPN_CONFIG = 'D:/VPN/meu-perfil.ovpn'
 
 Esse arquivo fica fora do repositório e carrega antes do cálculo dos caminhos. Os padrões são `Documentos/Projects`, `Documentos/Hacking/Tools` e `Documentos/Hacking/wordlists`. A VPN procura um único `.ovpn` em `Documentos/Hacking/VPN` quando nenhum perfil foi informado.
 
-Restaure `Mobile/apktool.jar` e `Mobile/jdgui.jar` na pasta de ferramentas. Esses JARs não são baixados pelo instalador. `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME` e `PIPX_BIN_DIR` são respeitados. ADB, Java e JADX são instalados nativamente; Frida e Impacket usam pipx. Recursos específicos de cada ferramenta podem depender do suporte dela ao Windows.
+Restaure `Mobile/apktool.jar` e `Mobile/jdgui.jar` na pasta de ferramentas. Esses JARs não são baixados pelo instalador. `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME` e `PIPX_BIN_DIR` são respeitados. ADB, Java e JADX são instalados nativamente; Frida usa pipx. Recursos específicos de cada ferramenta podem depender do suporte dela ao Windows.
 
 ## Fora desta versão
 

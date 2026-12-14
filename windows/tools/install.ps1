@@ -8,7 +8,7 @@ Invoke-DotfilesCommand $pythonBinary @('-m', 'pipx', 'ensurepath')
 $installedJson = & $pythonBinary -m pipx list --json
 if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel listar os ambientes pipx.' }
 $installed = ($installedJson -join "`n") | ConvertFrom-Json -AsHashtable
-foreach ($line in Get-Content "$PSScriptRoot/../../tools/tools.txt") {
+foreach ($line in Get-Content "$PSScriptRoot/tools.txt") {
     $package = $line.Trim()
     if (-not $package -or $package.StartsWith('#')) { continue }
     if ($installed.venvs.ContainsKey($package)) {

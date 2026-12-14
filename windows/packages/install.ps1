@@ -25,10 +25,15 @@ foreach ($line in Get-Content "$PSScriptRoot/packages.txt") {
         }
     }
     Write-Host "==> $id"
-    & winget install --id $id --exact --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity
+    & winget install --id $id --exact --source winget --silent --accept-source-agreements --accept-package-agreements --disable-interactivity
     # APPINSTALLER_CLI_ERROR_UPDATE_NOT_APPLICABLE: ja instalado.
     if ($LASTEXITCODE -notin @(0, -1978335189, 3010)) {
         throw "WinGet falhou para $id (exit code $LASTEXITCODE). Execute novamente apos corrigir."
+    }
+    if ($id -in @('OpenJS.NodeJS', 'OpenJS.NodeJS.LTS')) {
+        Update-DotfilesPath
+        Invoke-DotfilesCommand node @('--version')
+        Invoke-DotfilesCommand npm.cmd @('--version')
     }
 }
 & "$PSScriptRoot/python.ps1"
