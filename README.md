@@ -19,9 +19,9 @@ Set-Location "$HOME/dotfiles"
 .\windows\install.ps1
 ```
 
-O instalador instala o que faltar e atualiza os programas gerenciados pelo repo. Usa WinGet, Python e Nmap dos sites oficiais, pipx, Oh My Posh e PSReadLine. O Burp usa o instalador unificado, compatível com a licença Pro. Nmap pode abrir um assistente de instalação; seus drivers Npcap e ajustes TCP/IP são preservados.
+O instalador instala o que faltar e atualiza os programas gerenciados pelo repo. Usa WinGet, Python e Nmap dos sites oficiais, pipx e PSReadLine com o prompt simples do PowerShell. O Burp usa o instalador unificado, compatível com a licença Pro. Nmap pode abrir um assistente de instalação; seus drivers Npcap e ajustes TCP/IP são preservados.
 
-Abra outro Windows Terminal e escolha **Dotfiles**: o perfil usa Hack Nerd Font, cores Dracula e `windows/assets/wallpaper.gif`. O perfil padrão atual é preservado. As preferências extras do VS Code e o perfil existente do PowerShell também são mantidos, com backups em `%LOCALAPPDATA%/dotfiles/backups/`.
+Abra outro Windows Terminal e escolha **Dotfiles**: o perfil usa Cascadia Mono, cores Dracula e `windows/assets/wallpaper.gif`. O VS Code usa Consolas. O perfil padrão atual é preservado. As preferências extras do VS Code e o perfil existente do PowerShell também são mantidos, com backups em `%LOCALAPPDATA%/dotfiles/backups/`.
 
 Para simular, execute `.\windows\install.ps1 -WhatIf`. Se scripts locais estiverem bloqueados, use `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Consulte o [guia completo do Windows](windows/README.md) para opções e personalização.
 
@@ -39,7 +39,7 @@ No Windows ou macOS, abra um terminal configurado e execute:
 update
 ```
 
-O comando instala dependências ausentes e atualiza os pacotes do repo, ferramentas Python, componentes do shell e extensões do VS Code, sem reaplicar seus arquivos de configuração. `winup` (Windows) e `brewup` (Mac) chamam a mesma função. No Windows, `update -WhatIf` simula as etapas e as opções `-SkipPackages`, `-SkipTools`, `-SkipModules`, `-SkipFonts` e `-SkipVSCode` permitem selecionar o que atualizar.
+O comando instala dependências ausentes e atualiza os pacotes do repo, ferramentas Python, componentes do shell e extensões do VS Code, sem reaplicar seus arquivos de configuração. `winup` (Windows) e `brewup` (Mac) chamam a mesma função. No Windows, `update -WhatIf` simula as etapas e as opções `-SkipPackages`, `-SkipTools`, `-SkipModules` e `-SkipVSCode` permitem selecionar o que atualizar.
 
 Usamos versões estáveis disponíveis nos gerenciadores, sem fixar versões antigas. Python e Nmap no Windows consultam os sites oficiais. Atualizações maiores podem exigir ajustes nos seus projetos; versões antigas do Python não são desinstaladas. Alterações locais em checkouts de plugins e do Blutter no Mac são preservadas.
 

@@ -1,6 +1,6 @@
 #Requires -Version 7.2
 [CmdletBinding(SupportsShouldProcess)]
-param([switch]$SkipPackages, [switch]$SkipTools, [switch]$SkipModules, [switch]$SkipFonts, [switch]$SkipVSCode)
+param([switch]$SkipPackages, [switch]$SkipTools, [switch]$SkipModules, [switch]$SkipVSCode)
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows) { throw 'Este atualizador requer Windows.' }
 . "$PSScriptRoot/common.ps1"
@@ -16,10 +16,6 @@ if (-not $SkipModules -and $PSCmdlet.ShouldProcess('PSReadLine', 'Atualizar modu
     if (-not $available -or $available.Version -lt $latest.Version) {
         Install-Module PSReadLine -Repository PSGallery -Scope CurrentUser -Force -AllowClobber
     }
-}
-if (-not $SkipFonts -and $PSCmdlet.ShouldProcess('Hack Nerd Font', 'Instalar/atualizar')) {
-    Update-DotfilesPath
-    Invoke-DotfilesCommand oh-my-posh @('font', 'install', 'Hack', '--plain')
 }
 if (-not $SkipVSCode -and $PSCmdlet.ShouldProcess('Extensoes do VS Code', 'Instalar/atualizar')) {
     & "$PSScriptRoot/vscode/install.ps1" -ExtensionsOnly

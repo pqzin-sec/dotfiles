@@ -4,7 +4,6 @@ param(
     [switch]$SkipPackages,
     [switch]$SkipTools,
     [switch]$SkipModules,
-    [switch]$SkipFonts,
     [switch]$SkipVSCode
 )
 
@@ -23,7 +22,6 @@ foreach ($step in $steps.Keys) {
         $arguments = @{}
         if ($step -eq 'powershell') {
             $arguments.SkipModules = $SkipModules
-            $arguments.SkipFonts = $SkipFonts
         }
         & (Join-Path $PSScriptRoot "$step/install.ps1") @arguments
     }

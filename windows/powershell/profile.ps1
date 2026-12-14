@@ -8,6 +8,10 @@ if (Test-Path -LiteralPath $localProfile) { . $localProfile }
 . "$PSScriptRoot/functions.ps1"
 . "$PSScriptRoot/aliases.ps1"
 
+function global:prompt {
+    "PS $($executionContext.SessionState.Path.CurrentLocation)$('>' * ($nestedPromptLevel + 1)) "
+}
+
 if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected) {
     Import-Module PSReadLine
     Set-PSReadLineOption -EditMode Windows
@@ -18,7 +22,4 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected) {
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
     Write-Host "Welcome back, $env:USERNAME on $env:COMPUTERNAME! Happy hacking" -ForegroundColor Cyan
-    if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-        oh-my-posh init pwsh --config "$PSScriptRoot/theme.omp.json" | Invoke-Expression
-    }
 }

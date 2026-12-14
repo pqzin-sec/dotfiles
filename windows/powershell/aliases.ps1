@@ -1,8 +1,8 @@
 # Preserve ls/cat nativos: Get-ChildItem/Get-Content retornam objetos.
 # Use l/ll/la para eza e bcat para bat.
 if (Get-Command eza -ErrorAction SilentlyContinue) {
-    function global:l { & eza --color=always --long --git --icons=always --no-filesize --group-directories-first @args }
-    function global:la { & eza --color=always --long --git --icons=always --no-filesize --group-directories-first --all @args }
+    function global:l { & eza --color=always --long --git --icons=never --no-filesize --group-directories-first @args }
+    function global:la { & eza --color=always --long --git --icons=never --no-filesize --group-directories-first --all @args }
     Set-Alias -Name ll -Value l -Scope Global -Force
     Set-Alias -Name lsa -Value la -Scope Global -Force
 }

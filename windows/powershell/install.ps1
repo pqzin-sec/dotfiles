@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([switch]$SkipModules, [switch]$SkipFonts)
+param([switch]$SkipModules)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/../common.ps1"
 if (-not $SkipModules) {
@@ -10,12 +10,6 @@ if (-not $SkipModules) {
             Install-Module $module -Repository PSGallery -Scope CurrentUser -Force -AllowClobber
         }
     }
-}
-if (-not $SkipFonts) {
-    if (-not (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
-        throw 'Oh My Posh nao encontrado. Instale os pacotes primeiro ou use -SkipFonts.'
-    }
-    Invoke-DotfilesCommand oh-my-posh @('font', 'install', 'Hack', '--plain')
 }
 # Loader aponta para o checkout sem exigir symlink/Modo de Desenvolvedor.
 $entry = (Join-Path $PSScriptRoot 'profile.ps1').Replace("'", "''")

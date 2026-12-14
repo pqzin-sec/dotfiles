@@ -3,7 +3,6 @@ Microsoft.PowerShell
 Microsoft.WindowsTerminal
 Microsoft.VisualStudioCode
 Git.Git
-JanDeDobbeleer.OhMyPosh
 
 # CLI
 sharkdp.bat

@@ -40,11 +40,11 @@ try {
     New-Item -ItemType Directory -Path (Split-Path $profilePath -Parent) -Force | Out-Null
     [IO.File]::WriteAllText($profilePath, '# Meu perfil existente')
     $PROFILE = [pscustomobject]@{ CurrentUserAllHosts = $profilePath }
-    & "$windowsRoot/powershell/install.ps1" -SkipModules -SkipFonts
+    & "$windowsRoot/powershell/install.ps1" -SkipModules
     $firstProfile = [IO.File]::ReadAllText($profilePath)
     Assert-True ($firstProfile.Contains('# Meu perfil existente')) 'Perfil anterior perdido.'
     Assert-True ($firstProfile.Contains('profile.ps1')) 'Loader ausente.'
-    & "$windowsRoot/powershell/install.ps1" -SkipModules -SkipFonts
+    & "$windowsRoot/powershell/install.ps1" -SkipModules
     Assert-True ([IO.File]::ReadAllText($profilePath) -ceq $firstProfile) 'Reinstalacao alterou perfil.'
     $backups = @(Get-ChildItem -LiteralPath "$env:LOCALAPPDATA/dotfiles/backups" -Recurse -File)
     Assert-True ($backups.Count -eq 1) 'Backup ausente ou repetido.'

@@ -5,7 +5,7 @@
       "name": "Dotfiles",
       "commandline": "pwsh.exe -NoLogo",
       "startingDirectory": "%USERPROFILE%",
-      "font": { "face": "Hack Nerd Font Mono", "size": 12 },
+      "font": { "face": "Cascadia Mono", "size": 12 },
       "backgroundImage": "%LOCALAPPDATA%\\dotfiles\\terminal\\wallpaper.gif",
       "backgroundImageOpacity": 0.05,
       "backgroundImageStretchMode": "uniformToFill",

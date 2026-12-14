@@ -3,6 +3,6 @@
   "terminal.integrated.profiles.windows": {
     "PowerShell": { "source": "PowerShell", "args": ["-NoLogo"] }
   },
-  "terminal.integrated.fontFamily": "'Hack Nerd Font Mono', 'Cascadia Code', Consolas",
-  "editor.fontFamily": "'Cascadia Code', 'Hack Nerd Font Mono', Consolas, monospace"
+  "terminal.integrated.fontFamily": "",
+  "editor.fontFamily": "Consolas, 'Courier New', monospace"
 }

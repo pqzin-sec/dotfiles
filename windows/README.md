@@ -33,10 +33,10 @@ Para apenas visualizar as etapas, sem instalar ou gravar configurações:
 ./windows/install.ps1 -WhatIf
 ```
 
-Etapas opcionais podem ser puladas: `-SkipPackages`, `-SkipTools`, `-SkipModules`, `-SkipFonts` e `-SkipVSCode`. Por exemplo, com programas, módulos e fonte já instalados:
+Etapas opcionais podem ser puladas: `-SkipPackages`, `-SkipTools`, `-SkipModules` e `-SkipVSCode`. Por exemplo, com programas e módulos já instalados:
 
 ```powershell
-./windows/install.ps1 -SkipPackages -SkipTools -SkipModules -SkipFonts
+./windows/install.ps1 -SkipPackages -SkipTools -SkipModules
 ```
 
 ## Organização
@@ -45,13 +45,13 @@ Etapas opcionais podem ser puladas: `-SkipPackages`, `-SkipTools`, `-SkipModules
 | --- | --- |
 | `packages/packages.txt` | IDs WinGet e famílias PHP/Temurin resolvidas para a versão estável atual; instala ausentes e atualiza existentes |
 | `packages/python.ps1`, `packages/nmap.ps1` | Versões estáveis dos sites oficiais, com verificação de assinatura digital |
-| `powershell/` | Perfil, PATH, funções, aliases e tema Oh My Posh |
+| `powershell/` | Perfil, PATH, funções e aliases do PowerShell |
 | `terminal/` | Fragmento com perfil Dotfiles, cores Dracula e transparência |
 | `assets/wallpaper.gif` | GIF do Windows Terminal |
 | `tools/` | Instalação via pipx da lista própria do Windows |
 | `vscode/` | Ajustes Windows sobre as preferências e extensões compartilhadas |
 
-O prompt usa **Oh My Posh** com tema versionado, caminho, usuário, computador, branch, mudanças no Git e falhas de comandos. O **PSReadLine** fornece realce de sintaxe, sugestões do histórico, Tab com menu e pesquisa com as setas. A fonte **Hack Nerd Font** é instalada por usuário pelo Oh My Posh.
+O prompt é o simples do **PowerShell**. O **PSReadLine** fornece realce de sintaxe, sugestões do histórico, Tab com menu e pesquisa com as setas. O Terminal usa **Cascadia Mono** e o VS Code usa **Consolas**, sem instalação de fontes extras.
 
 ## Configurações e backups
 
@@ -65,7 +65,7 @@ O VS Code recebe uma configuração gerada das preferências compartilhadas com 
 
 ## Atualização
 
-Execute `update` no PowerShell configurado ou `./windows/update.ps1` diretamente. O comando atualiza os pacotes da lista, Python, Nmap, pipx, ferramentas Python, PSReadLine, fonte e extensões do VS Code. Não reaplica os arquivos de configuração. `winup` é um atalho para a mesma função. `update -WhatIf` apenas mostra as etapas; as opções `-Skip*` do instalador também estão disponíveis.
+Execute `update` no PowerShell configurado ou `./windows/update.ps1` diretamente. O comando atualiza os pacotes da lista, Python, Nmap, pipx, ferramentas Python, PSReadLine e extensões do VS Code. Não reaplica os arquivos de configuração. `winup` é um atalho para a mesma função. `update -WhatIf` apenas mostra as etapas; as opções `-Skip*` do instalador também estão disponíveis.
 
 Os pacotes usam versões estáveis dos gerenciadores. A edição do Node.js já instalada é mantida. O Burp usa o pacote unificado `PortSwigger.BurpSuite`, compatível com Community e Professional; a licença Pro continua necessária. Python e Nmap consultam as versões estáveis nos sites oficiais, porque seus pacotes WinGet podem estar atrasados. Os instaladores oficiais só executam após a assinatura digital ser validada.
 
@@ -112,10 +112,10 @@ Restaure `Mobile/apktool.jar` e `Mobile/jdgui.jar` na pasta de ferramentas. Esse
 - **Docker:** instalado e configurado por fora.
 - **Blutter:** excluído por escolha pessoal, incluindo dependências de compilação específicas dele.
 - **WSL:** nenhuma distribuição ou integração é instalada/configurada.
-- **iTerm2, Zsh, Oh My Zsh e plugins do Zsh:** substituídos por Windows Terminal, PowerShell, Oh My Posh e PSReadLine.
+- **iTerm2, Zsh, Oh My Zsh e plugins do Zsh:** substituídos por Windows Terminal, PowerShell e PSReadLine.
 - **Ajustes do macOS:** `.hushlogin`, `.DS_Store`, Monaco e integração do iTerm2 não se aplicam.
 
-Referências: [WinGet](https://learn.microsoft.com/windows/package-manager/winget/install), [Oh My Posh no Windows](https://ohmyposh.dev/docs/installation/windows), [fontes](https://ohmyposh.dev/docs/installation/fonts).
+Referências: [WinGet](https://learn.microsoft.com/windows/package-manager/winget/install), [Windows Terminal](https://learn.microsoft.com/windows/terminal/).
 
 ## Verificação local
 
