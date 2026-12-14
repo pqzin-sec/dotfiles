@@ -25,7 +25,8 @@ while IFS= read -r package || [[ -n "$package" ]]; do
   [[ -z "$package" || "$package" == \#* ]] && continue
 
   if [[ $'\n'"$installed_packages" == *$'\n'"$package "* ]]; then
-    echo "==> $package já está instalado"
+    echo "==> Atualizando $package"
+    "$PIPX_BIN" upgrade "$package"
   else
     echo "==> Instalando $package"
     "$PIPX_BIN" install "$package"
@@ -42,6 +43,10 @@ install_blutter() {
   if [[ ! -r "$checkout/blutter.py" ]]; then
     mkdir -p "$(dirname "$checkout")"
     git clone https://github.com/worawit/blutter.git "$checkout"
+  elif [[ -d "$checkout/.git" && -z "$(git -C "$checkout" status --porcelain)" ]]; then
+    git -C "$checkout" pull --ff-only
+  else
+    echo "==> Preservando checkout local do Blutter (sem atualizar código)"
   fi
 
   if [[ -n "${BLUTTER_PYTHON:-}" ]]; then
@@ -69,9 +74,7 @@ install_blutter() {
     "$bootstrap_python" -m venv "$venv_dir"
   fi
 
-  if ! "$python_bin" -c 'import elftools, requests' 2>/dev/null; then
-    "$python_bin" -m pip install pyelftools requests
-  fi
+  "$python_bin" -m pip install --upgrade pyelftools requests
 }
 
 echo "==> Configurando Blutter"

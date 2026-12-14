@@ -43,6 +43,8 @@ mkdir -p "$ZSH_CUSTOM_DIR/plugins"
   git clone https://github.com/MichaelAquilina/zsh-you-should-use.git \
   "$ZSH_CUSTOM_DIR/plugins/you-should-use"
 
+bash "$ZSH_DIR/update.sh"
+
 link_config "$ZSH_DIR/.zshrc" "$HOME/.zshrc"
 link_config "$ZSH_DIR/aliases.zsh" "$ZSH_CONFIG_DIR/aliases.zsh"
 link_config "$ZSH_DIR/functions.zsh" "$ZSH_CONFIG_DIR/functions.zsh"

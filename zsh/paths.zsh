@@ -20,8 +20,9 @@ path+=("${PIPX_BIN_DIR:-$HOME/.local/bin}")
 }
 
 # Variables
+typeset -g DOTFILES_DIR="${${(%):-%x}:A:h:h}"
 projects_dir="${DOTFILES_PROJECTS_DIR:-$HOME/Documents/Projects}"
-wordlists="${DOTFILES_WORDLISTS_DIR:-$HOME/Documents/Hacking/Payloads/Listas de palavras}"
+wordlists="${DOTFILES_WORDLISTS_DIR:-$HOME/Documents/Hacking/wordlists}"
 wordlists="${wordlists%/}/"
 wordlist="$wordlists"
 tools="${DOTFILES_TOOLS_DIR:-$HOME/Documents/Hacking/Tools}"

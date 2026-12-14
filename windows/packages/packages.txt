@@ -1,0 +1,27 @@
+# Shell / terminal / editor
+Microsoft.PowerShell
+Microsoft.WindowsTerminal
+Microsoft.VisualStudioCode
+Git.Git
+JanDeDobbeleer.OhMyPosh
+
+# CLI
+sharkdp.bat
+eza-community.eza
+Fastfetch-cli.Fastfetch
+# Python e Nmap usam os instaladores oficiais para obter a versao estavel atual.
+OpenVPNTechnologies.OpenVPN
+
+# Languages / runtimes
+OpenJS.NodeJS
+pnpm.pnpm
+# Prefixo resolvido para a versao estavel mais recente
+PHP.PHP
+Rustlang.Rustup
+GoLang.Go
+
+# Android / Java / apps
+Google.PlatformTools
+EclipseAdoptium.Temurin
+Skylot.jadx
+PortSwigger.BurpSuite

@@ -19,7 +19,9 @@ else
 fi
 
 installed_extensions=$("$CODE_BIN" --list-extensions)
-link_config "$VSCODE_DIR/settings.json" "$VSCODE_CONFIG_DIR/settings.json"
+if [[ "${1:-}" != --extensions-only ]]; then
+  link_config "$VSCODE_DIR/settings.json" "$VSCODE_CONFIG_DIR/settings.json"
+fi
 
 echo "==> Instalando extensões"
 
@@ -34,5 +36,7 @@ while IFS= read -r extension || [[ -n "$extension" ]]; do
     "$CODE_BIN" --install-extension "$extension"
   fi
 done < "$VSCODE_DIR/extensions.txt"
+
+"$CODE_BIN" --update-extensions
 
 echo "==> VS Code configurado"

@@ -97,11 +97,11 @@ my-ip() {
   echo
 }
 
-brewup() {
-  brew update &&
-  brew upgrade &&
-  brew cleanup
+update() {
+  bash "$DOTFILES_DIR/update.sh" "$@"
 }
+
+brewup() { update "$@"; }
 
 pidcat() {
   if [[ $# -ne 1 || ! "${1:-}" =~ '^[a-zA-Z0-9_.]+$' ]]; then

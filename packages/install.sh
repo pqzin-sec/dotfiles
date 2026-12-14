@@ -30,6 +30,7 @@ fi
 
 echo "==> Instalando pacotes"
 
-"$BREW_BIN" bundle --file="$PACKAGES_DIR/Brewfile"
+"$BREW_BIN" update
+"$BREW_BIN" bundle --upgrade --file="$PACKAGES_DIR/Brewfile"
 
 echo "==> Pacotes configurados"
