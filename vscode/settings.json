@@ -1,5 +1,5 @@
 {
-    "workbench.iconTheme": "material-icon-theme",
+    "workbench.iconTheme": "symbols",
     "workbench.colorTheme": "Andromeda",
     "editor.unicodeHighlight.nonBasicASCII": false,
     "python.createEnvironment.trigger": "off",
@@ -8,18 +8,47 @@
         "python.defaultInterpreterPath"
     ],
     "[python]": {
-        
         "diffEditor.ignoreTrimWhitespace": false,
         "editor.defaultColorDecorators": "never",
         "editor.formatOnType": true,
         "editor.wordBasedSuggestions": "off"
     },
-    "python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
     "security.workspace.trust.untrustedFiles": "open",
     "editor.tabSize": 2,
     "explorer.confirmDragAndDrop": false,
-    "gitlens.ai.model": "vscode",
-    "gitlens.ai.vscode.model": "copilotcli:",
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
-
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "git.confirmSync": false,
+    "chat.agentsControl.enabled": "hidden",
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "terminal.integrated.fontFamily": "Monaco, 'hack Nerd Font Mono'",
+    "window.commandCenter": false,
+    "workbench.browser.showInTitleBar": false,
+    "workbench.activityBar.location": "bottom",
+    "window.density.editorTabHeight": "compact",
+    "window.titleSeparator": " <- ",
+    "editor.cursorStyle": "underline",
+    "editor.formatOnSave": true,
+    "editor.renderLineHighlight": "all",
+    "editor.rulers": [
+        90,
+        120
+    ],
+    "symbols.hidesExplorerArrows": true,
+    "workbench.startupEditor": "none",
+    "editor.lineHeight": 1.8,
+    "editor.fontLigatures": true,
+    "editor.fontFamily": "'Fira Code',Menlo, Monaco, 'Courier New', monospace, 'hack Nerd Font Mono'",
+    "workbench.editor.labelFormat": "short",
+    "explorer.compactFolders": false,
+    "editor.cursorBlinking": "smooth",
+    "js/ts.experimental.useTsgo": true,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "security.workspace.trust.enabled": false,
+    "jdk.telemetry.enabled": true,
+    "redhat.telemetry.enabled": true,
+    "[java]": {
+        "editor.defaultFormatter": "redhat.java"
+    },
+    "explorer.confirmPasteNative": false,
+    "C_Cpp.intelliSenseEngine": "disabled"
 }

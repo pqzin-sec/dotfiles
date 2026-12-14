@@ -4,13 +4,9 @@ set -euo pipefail
 
 VSCODE_DIR="$(cd "$(dirname "$0")" && pwd)"
 VSCODE_CONFIG_DIR="$HOME/Library/Application Support/Code/User"
+source "$VSCODE_DIR/../link-config.sh"
 
 echo "==> Configurando VS Code"
-
-mkdir -p "$VSCODE_CONFIG_DIR"
-
-# Copia as configurações
-cp "$VSCODE_DIR/settings.json" "$VSCODE_CONFIG_DIR/settings.json"
 
 # Localiza o comando do VS Code
 if command -v code >/dev/null 2>&1; then
@@ -18,17 +14,20 @@ if command -v code >/dev/null 2>&1; then
 elif [[ -x "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" ]]; then
   CODE_BIN="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 else
-  echo "Erro: VS Code não encontrado."
+  echo "Erro: VS Code não encontrado." >&2
   exit 1
 fi
 
+installed_extensions=$("$CODE_BIN" --list-extensions)
+link_config "$VSCODE_DIR/settings.json" "$VSCODE_CONFIG_DIR/settings.json"
+
 echo "==> Instalando extensões"
 
-while IFS= read -r extension; do
+while IFS= read -r extension || [[ -n "$extension" ]]; do
   [[ -z "$extension" ]] && continue
   [[ "$extension" == \#* ]] && continue
 
-  if "$CODE_BIN" --list-extensions | grep -Fxq "$extension"; then
+  if grep -Fixq -- "$extension" <<< "$installed_extensions"; then
     echo "==> $extension já está instalada"
   else
     echo "==> Instalando $extension"

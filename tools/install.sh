@@ -6,20 +6,75 @@ TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "==> Instalando ferramentas"
 
-if [[ -x "/opt/homebrew/bin/brew" ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-  pipx ensurepath
+if ! PIPX_BIN=$(command -v pipx); then
+  for candidate in /opt/homebrew/bin/pipx /usr/local/bin/pipx; do
+    if [[ -x "$candidate" ]]; then
+      PIPX_BIN="$candidate"
+      break
+    fi
+  done
 fi
 
-while IFS= read -r package; do
-  [[ -z "$package" ]] && continue
+if [[ -z "$PIPX_BIN" ]]; then
+  echo "Erro: pipx não encontrado. Instale os pacotes primeiro." >&2
+  exit 1
+fi
 
-  if pipx list --short | grep -q "^${package} "; then
+installed_packages=$("$PIPX_BIN" list --short)
+while IFS= read -r package || [[ -n "$package" ]]; do
+  [[ -z "$package" || "$package" == \#* ]] && continue
+
+  if [[ $'\n'"$installed_packages" == *$'\n'"$package "* ]]; then
     echo "==> $package já está instalado"
   else
     echo "==> Instalando $package"
-    pipx install "$package"
+    "$PIPX_BIN" install "$package"
   fi
 done < "$TOOLS_DIR/tools.txt"
+
+install_blutter() {
+  local tools_dir="${DOTFILES_TOOLS_DIR:-$HOME/Documents/Hacking/Tools}"
+  local checkout="${BLUTTER_DIR:-${tools_dir%/}/Mobile/blutter}"
+  local venv_dir="$HOME/.local/share/blutter/venv"
+  local python_bin="${BLUTTER_PYTHON:-$venv_dir/bin/python}"
+  local bootstrap_python candidate
+
+  if [[ ! -r "$checkout/blutter.py" ]]; then
+    mkdir -p "$(dirname "$checkout")"
+    git clone https://github.com/worawit/blutter.git "$checkout"
+  fi
+
+  if [[ -n "${BLUTTER_PYTHON:-}" ]]; then
+    if [[ ! -x "$python_bin" ]]; then
+      printf 'Erro: Python do Blutter não encontrado em %s\n' "$python_bin" >&2
+      return 1
+    fi
+    return 0
+  fi
+
+  if [[ ! -x "$python_bin" ]]; then
+    bootstrap_python=$(command -v python3 || true)
+    if [[ -z "$bootstrap_python" || "$bootstrap_python" == /usr/bin/python3 ]]; then
+      for candidate in "${HOMEBREW_PREFIX:-/opt/homebrew}/bin/python3" /usr/local/bin/python3; do
+        if [[ -x "$candidate" ]]; then
+          bootstrap_python="$candidate"
+          break
+        fi
+      done
+    fi
+    if [[ -z "$bootstrap_python" ]]; then
+      echo "Erro: Python 3 não encontrado. Instale os pacotes primeiro." >&2
+      return 1
+    fi
+    "$bootstrap_python" -m venv "$venv_dir"
+  fi
+
+  if ! "$python_bin" -c 'import elftools, requests' 2>/dev/null; then
+    "$python_bin" -m pip install pyelftools requests
+  fi
+}
+
+echo "==> Configurando Blutter"
+install_blutter
 
 echo "==> Ferramentas configuradas"

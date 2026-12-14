@@ -5,6 +5,7 @@ set -euo pipefail
 ZSH_DIR="$(cd "$(dirname "$0")" && pwd)"
 ZSH_CONFIG_DIR="$HOME/.config/zsh"
 ZSH_CUSTOM_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
+source "$ZSH_DIR/../link-config.sh"
 
 echo "==> Configurando Zsh"
 
@@ -19,11 +20,11 @@ command -v curl >/dev/null 2>&1 || {
 }
 
 # Instala Oh My Zsh se ainda não existir
-if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+if [[ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
   echo "==> Instalando Oh My Zsh"
 
-  RUNZSH=no KEEP_ZSHRC=yes \
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+  installer=$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)
+  ZSH="$HOME/.oh-my-zsh" RUNZSH=no KEEP_ZSHRC=yes sh -c "$installer"
 fi
 
 # Diretório dos plugins customizados
@@ -42,14 +43,10 @@ mkdir -p "$ZSH_CUSTOM_DIR/plugins"
   git clone https://github.com/MichaelAquilina/zsh-you-should-use.git \
   "$ZSH_CUSTOM_DIR/plugins/you-should-use"
 
-# Diretório das configurações
-mkdir -p "$ZSH_CONFIG_DIR"
-
-# Copia as configurações
-cp "$ZSH_DIR/.zshrc" "$HOME/.zshrc"
-cp "$ZSH_DIR/aliases.zsh" "$ZSH_CONFIG_DIR/aliases.zsh"
-cp "$ZSH_DIR/functions.zsh" "$ZSH_CONFIG_DIR/functions.zsh"
-cp "$ZSH_DIR/paths.zsh" "$ZSH_CONFIG_DIR/paths.zsh"
+link_config "$ZSH_DIR/.zshrc" "$HOME/.zshrc"
+link_config "$ZSH_DIR/aliases.zsh" "$ZSH_CONFIG_DIR/aliases.zsh"
+link_config "$ZSH_DIR/functions.zsh" "$ZSH_CONFIG_DIR/functions.zsh"
+link_config "$ZSH_DIR/paths.zsh" "$ZSH_CONFIG_DIR/paths.zsh"
 
 echo "==> Zsh configurado"
 echo "Execute: source ~/.zshrc"

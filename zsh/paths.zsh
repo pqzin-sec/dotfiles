@@ -1,12 +1,29 @@
-# Android SDK / ADB
-export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
-export PATH="$PATH:$HOME/Library/Android/sdk/emulator"
-export PATH="$PATH:$HOME/Library/Android/sdk/build-tools/37.0.0"
+# Homebrew / pipx
+if command -v brew >/dev/null 2>&1; then
+  eval "$(brew shellenv zsh)"
+elif [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv zsh)"
+fi
+typeset -U path
+path+=("${PIPX_BIN_DIR:-$HOME/.local/bin}")
 
-# Python
-export PATH="$PATH:$HOME/Library/Python/3.9/bin"
+# Android SDK / ADB
+() {
+  local sdk_dir="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+  local -a build_tools
+  [[ -d "$sdk_dir/platform-tools" ]] && path=("$sdk_dir/platform-tools" "${path[@]}")
+  [[ -d "$sdk_dir/emulator" ]] && path+=("$sdk_dir/emulator")
+  build_tools=("$sdk_dir"/build-tools/*(/nN))
+  (( ${#build_tools} )) && path+=("${build_tools[-1]}")
+}
 
 # Variables
-wordlist="/opt/wordlists/"
-wordlists="/opt/wordlists/"
-tools="/opt/tools/"
+projects_dir="${DOTFILES_PROJECTS_DIR:-$HOME/Documents/Projects}"
+wordlists="${DOTFILES_WORDLISTS_DIR:-$HOME/Documents/Hacking/Payloads/Listas de palavras}"
+wordlists="${wordlists%/}/"
+wordlist="$wordlists"
+tools="${DOTFILES_TOOLS_DIR:-$HOME/Documents/Hacking/Tools}"
+tools="${tools%/}/"
+mobile_tools="${tools}Mobile"

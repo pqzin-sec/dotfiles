@@ -17,5 +17,8 @@ alias cear='clear'
 alias cea='clear'
 alias ceat='clear'
 alias celat='clear'
+alias cleaer='clear'
+alias claer='clear'
+alias cldear='clear'
 
 alias ds-clear='find . -type f -name "*.DS_Store" -delete'

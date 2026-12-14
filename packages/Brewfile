@@ -8,7 +8,19 @@ brew "wget"
 brew "pipx"
 brew "bat"
 brew "eza"
-brew "font-hack-nerd-font"
+
+# Android / Java
+brew "apktool"
+brew "jadx"
+brew "openjdk"
+cask "android-platform-tools"
+
+# Blutter build dependencies
+brew "cmake"
+brew "ninja"
+brew "pkgconf"
+brew "icu4c"
+brew "capstone"
 
 # Languages / runtimes
 brew "node"
@@ -22,3 +34,7 @@ brew "go"
 cask "iterm2"
 cask "visual-studio-code"
 cask "burp-suite"
+
+# Fonts
+cask "font-hack-nerd-font"
+cask "font-fira-code"

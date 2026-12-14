@@ -60,7 +60,7 @@
     "Red Component" : 0.74117647058823533,
     "Blue Component" : 0.97647058823529409
   },
-  "Blinking Cursor" : false,
+  "Blinking Cursor" : true,
   "Space" : 0,
   "Selected Text Color (Light)" : {
     "Green Component" : 1,
@@ -157,7 +157,7 @@
   },
   "Silence Bell" : false,
   "Rows" : 40,
-  "Guid" : "46BCC819-7C4D-4EA7-85DC-CA780B09998C",
+  "Guid" : "89072673-2185-451D-8635-07316EE3D0F1",
   "Ansi 14 Color (Dark)" : {
     "Green Component" : 0.9137254901960784,
     "Red Component" : 0.54509803921568623,
@@ -332,7 +332,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.23660069704055786
   },
-  "Name" : "Default",
+  "Name" : "Dotfiles",
   "Transparency" : 0.050000000000000003,
   "Horizontal Spacing" : 1,
   "Cursor Color (Dark)" : {
@@ -393,7 +393,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.84313726425170898
   },
-  "Use Non-ASCII Font" : false,
+  "Use Non-ASCII Font" : true,
   "Badge Color (Light)" : {
     "Red Component" : 0.92929404973983765,
     "Color Space" : "P3",
@@ -425,7 +425,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.78105825185775757
   },
-  "Non Ascii Font" : "Monaco 12",
+  "Non Ascii Font" : "HackNF-Regular 12",
   "Ansi 6 Color (Dark)" : {
     "Green Component" : 0.9137254901960784,
     "Red Component" : 0.54509803921568623,
@@ -438,9 +438,7 @@
     "Alpha Component" : 0.25,
     "Green Component" : 0.77217715978622437
   },
-  "Custom Icon Path" : "\/Users\/pqzin\/wallpapers\/159Z_2107.w026.n002.628B.p1.628.jpg",
-  "Custom Directory" : "No",
-  "Working Directory" : "\/Users\/pqzin",
+  "Custom Directory" : "Advanced",
   "ASCII Anti Aliased" : true,
   "Shortcut" : "",
   "Mouse Reporting" : true,
@@ -460,7 +458,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.98600882291793823
   },
-  "Background Image Location" : "\/Users\/pqzin\/wallpapers\/159Z_2107.w026.n002.628B.p1.628.jpg",
+  "Background Image Location" : "~/.config/iterm2/wallpaper/wallpaper.jpg",
   "Ansi 1 Color (Light)" : {
     "Green Component" : 0.3333333432674408,
     "Red Component" : 1,
@@ -567,7 +565,184 @@
     "Green Component" : 0,
     "Red Component" : 0,
     "Blue Component" : 0
-  }
+  },
+  "ASCII Ligatures" : true,
+  "AWDS Pane Directory" : "",
+  "AWDS Pane Option" : "Recycle",
+  "AWDS Tab Directory" : "",
+  "AWDS Tab Option" : "Recycle",
+  "AWDS Window Directory" : "",
+  "AWDS Window Option" : "No",
+  "Animate Movement" : false,
+  "Animate Movement Only in Interactive Apps" : false,
+  "Blink Allowed" : false,
+  "Brighten Bold Text (Dark)" : true,
+  "Brighten Bold Text (Light)" : true,
+  "Cursor Boost (Dark)" : 0.0,
+  "Cursor Boost (Light)" : 0.0,
+  "Cursor Hidden When Unfocused" : false,
+  "Cursor Shadow" : true,
+  "Cursor Type" : 1,
+  "Faint Text Alpha (Dark)" : 0.5,
+  "Faint Text Alpha (Light)" : 0.5,
+  "Initial Text" : "",
+  "Load Shell Integration Automatically" : true,
+  "Minimum Contrast (Dark)" : 0.0,
+  "Minimum Contrast (Light)" : 0.0,
+  "Non-ASCII Ligatures" : false,
+  "Open Password Manager Automatically" : false,
+  "Show Status Bar" : true,
+  "Smart Cursor Color (Dark)" : false,
+  "Smart Cursor Color (Light)" : false,
+  "Status Bar Layout" : {
+    "components" : [
+      {
+        "class" : "iTermStatusBarUsernameComponent",
+        "configuration" : {
+          "knobs" : {
+            "path" : "username",
+            "base: priority" : 5.0,
+            "base: compression resistance" : 1,
+            "shared text color" : {
+              "Red Component" : 0.8600031733512878,
+              "Color Space" : "P3",
+              "Blue Component" : 0.6359096169471741,
+              "Alpha Component" : 1.0,
+              "Green Component" : 0.6414334774017334
+            }
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      },
+      {
+        "class" : "iTermStatusBarJobComponent",
+        "configuration" : {
+          "knobs" : {
+            "minwidth" : 0,
+            "base: priority" : 5.0,
+            "base: compression resistance" : 1,
+            "shared text color" : {
+              "Red Component" : 0.8200916051864624,
+              "Color Space" : "P3",
+              "Blue Component" : 0.6578606367111206,
+              "Alpha Component" : 1.0,
+              "Green Component" : 0.8969565033912659
+            }
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      },
+      {
+        "class" : "iTermStatusBarCPUUtilizationComponent",
+        "configuration" : {
+          "knobs" : {
+            "base: priority" : 5.0,
+            "shared text color" : {
+              "Red Component" : 0.6883160471916199,
+              "Color Space" : "P3",
+              "Blue Component" : 0.8298235535621643,
+              "Alpha Component" : 1.0,
+              "Green Component" : 0.8926979303359985
+            },
+            "base: compression resistance" : 1
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      },
+      {
+        "class" : "iTermStatusBarMemoryUtilizationComponent",
+        "configuration" : {
+          "knobs" : {
+            "base: priority" : 5.0,
+            "shared text color" : {
+              "Red Component" : 0.6511958241462708,
+              "Color Space" : "P3",
+              "Blue Component" : 0.8804425597190857,
+              "Alpha Component" : 1.0,
+              "Green Component" : 0.6308674812316895
+            },
+            "base: compression resistance" : 1
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      },
+      {
+        "class" : "iTermStatusBarNetworkUtilizationComponent",
+        "configuration" : {
+          "knobs" : {
+            "base: priority" : 5.0,
+            "shared text color" : {
+              "Red Component" : 0.8600050806999207,
+              "Color Space" : "P3",
+              "Blue Component" : 0.7688186764717102,
+              "Alpha Component" : 1.0,
+              "Green Component" : 0.6414304971694946
+            },
+            "base: compression resistance" : 1
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      },
+      {
+        "class" : "iTermStatusBarBatteryComponent",
+        "configuration" : {
+          "knobs" : {
+            "base: priority" : 5.0,
+            "base: compression resistance" : 1
+          },
+          "layout advanced configuration dictionary value" : {
+            "remove empty components" : false,
+            "font" : ".AppleSystemUIFont 12",
+            "algorithm" : 1,
+            "auto-rainbow style" : 0
+          }
+        }
+      }
+    ],
+    "advanced configuration" : {
+      "remove empty components" : false,
+      "font" : ".SFNS-Regular 12",
+      "algorithm" : 1,
+      "auto-rainbow style" : 0
+    }
+  },
+  "Thin Strokes" : 4,
+  "Unicode Normalization" : 0,
+  "Use Bright Bold (Dark)" : true,
+  "Use Bright Bold (Light)" : true,
+  "Use Cursor Guide (Dark)" : false,
+  "Use Cursor Guide (Light)" : false,
+  "Use Selected Text Color (Dark)" : true,
+  "Use Selected Text Color (Light)" : true,
+  "Use Tab Color (Dark)" : false,
+  "Use Tab Color (Light)" : false,
+  "Use Underline Color (Dark)" : false,
+  "Use Underline Color (Light)" : false
 }
 ]
 }
