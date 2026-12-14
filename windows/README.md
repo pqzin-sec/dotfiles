@@ -71,6 +71,8 @@ Os pacotes usam versões estáveis dos gerenciadores. A edição do Node.js já 
 
 Versões antigas do Python não são desinstaladas, para preservar outros projetos. Os dotfiles selecionam uma instalação real do Python, evitando o alias da Microsoft Store. Nmap usa assistente gráfico e não altera Npcap ou parâmetros TCP/IP; se você ainda não tiver Npcap, instale-o separadamente para os recursos que dependem desse driver.
 
+O JDK Temurin mais recente é selecionado em `JAVA_HOME` do usuário, para que JREs instalados como dependência de aplicativos não substituam o Java de desenvolvimento. Um `JAVA_HOME` pessoal que aponte para outra distribuição é preservado.
+
 ## Comandos
 
 | Comando | Comportamento no Windows |

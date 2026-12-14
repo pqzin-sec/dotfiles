@@ -39,6 +39,7 @@ foreach ($line in Get-Content "$PSScriptRoot/packages.txt") {
 & "$PSScriptRoot/python.ps1"
 & "$PSScriptRoot/nmap.ps1"
 Update-DotfilesPath
+Set-DotfilesJavaHome
 if (Get-Command rustup -ErrorAction SilentlyContinue) {
     Invoke-DotfilesCommand rustup @('update', 'stable')
 }

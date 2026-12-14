@@ -67,6 +67,21 @@ function Get-DotfilesLatestWingetPackage {
     return $latest.Groups['id'].Value
 }
 
+function Set-DotfilesJavaHome {
+    $root = Join-Path $env:ProgramFiles 'Eclipse Adoptium'
+    if (-not (Test-Path -LiteralPath $root)) { return }
+    $jdk = Get-ChildItem -LiteralPath $root -Directory |
+        Where-Object { $_.Name -match '^jdk-\d+(\.\d+){1,3}-' -and (Test-Path -LiteralPath (Join-Path $_.FullName 'bin/java.exe')) } |
+        Sort-Object { [version]($_.Name -replace '^jdk-([0-9.]+).*', '$1') } -Descending |
+        Select-Object -First 1
+    if (-not $jdk) { return }
+    $existing = [Environment]::GetEnvironmentVariable('JAVA_HOME', 'User')
+    if ($existing -and -not $existing.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { return }
+    if ($existing -ne $jdk.FullName) { [Environment]::SetEnvironmentVariable('JAVA_HOME', $jdk.FullName, 'User') }
+    $env:JAVA_HOME = $jdk.FullName
+    $env:PATH = ((@((Join-Path $jdk.FullName 'bin')) + @($env:PATH -split ';')) | Select-Object -Unique) -join ';'
+}
+
 function Write-DotfilesConfig {
     param([Parameter(Mandatory)][string]$Destination, [Parameter(Mandatory)][AllowEmptyString()][string]$Content)
     if (Test-Path -LiteralPath $Destination -PathType Container) {
