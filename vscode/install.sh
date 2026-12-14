@@ -11,11 +11,19 @@ echo "==> Configurando VS Code"
 # Localiza o comando do VS Code
 if command -v code >/dev/null 2>&1; then
   CODE_BIN="$(command -v code)"
-elif [[ -x "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" ]]; then
-  CODE_BIN="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 else
-  echo "Erro: VS Code não encontrado." >&2
-  exit 1
+  CODE_BIN=""
+  for app_dir in /Applications "$HOME/Applications"; do
+    candidate="$app_dir/Visual Studio Code.app/Contents/Resources/app/bin/code"
+    if [[ -x "$candidate" ]]; then
+      CODE_BIN="$candidate"
+      break
+    fi
+  done
+  if [[ -z "$CODE_BIN" ]]; then
+    echo "Erro: VS Code não encontrado." >&2
+    exit 1
+  fi
 fi
 
 installed_extensions=$("$CODE_BIN" --list-extensions)

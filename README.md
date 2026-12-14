@@ -75,4 +75,8 @@ update
 
 O comando instala dependências ausentes e atualiza os pacotes do repo, ferramentas Python, componentes do shell e extensões do VS Code, sem reaplicar seus arquivos de configuração. `winup` (Windows) e `brewup` (Mac) chamam a mesma função. No Windows, `update -WhatIf` simula as etapas e as opções `-SkipPackages`, `-SkipTools`, `-SkipModules` e `-SkipVSCode` permitem selecionar o que atualizar.
 
+No macOS, o script reaproveita as ferramentas do Android SDK, o iTerm em `~/Applications` e o VS Code em `/Applications` ou `~/Applications`. Também aproveita o Docker CLI do Docker Desktop se a fórmula do Homebrew estiver ausente. O VS Code atualiza o próprio aplicativo, e `update` verifica as extensões instaladas antes de instalar as que faltam. Se alguma etapa falhar, o script tenta as demais e retorna um erro ao final.
+
+Se já houver um `frida` de outra instalação em uso no macOS, o script usa esse executável e pula o `frida-tools` no pipx.
+
 Usamos versões estáveis disponíveis nos gerenciadores, sem fixar versões antigas. Python e Nmap no Windows consultam os sites oficiais. Atualizações maiores podem exigir ajustes nos seus projetos; versões antigas do Python não são desinstaladas. Alterações locais em checkouts de plugins e do Blutter no Mac são preservadas.

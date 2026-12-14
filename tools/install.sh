@@ -24,6 +24,14 @@ installed_packages=$("$PIPX_BIN" list --short)
 while IFS= read -r package || [[ -n "$package" ]]; do
   [[ -z "$package" || "$package" == \#* ]] && continue
 
+  if [[ "$package" == frida-tools ]] && frida_bin=$(type -P frida); then
+    pipx_venvs=$("$PIPX_BIN" environment --value PIPX_LOCAL_VENVS)
+    if [[ ! "$frida_bin" -ef "$pipx_venvs/$package/bin/frida" ]]; then
+      printf '==> Usando o Frida já disponível em %s\n' "$frida_bin"
+      continue
+    fi
+  fi
+
   if [[ $'\n'"$installed_packages" == *$'\n'"$package "* ]]; then
     echo "==> Atualizando $package"
     "$PIPX_BIN" upgrade "$package"
