@@ -9,6 +9,17 @@ fi
 typeset -U path
 path+=("${PIPX_BIN_DIR:-$HOME/.local/bin}")
 
+# VS Code instalado sem o atalho "code"
+if ! command -v code >/dev/null 2>&1; then
+  for app_dir in /Applications "$HOME/Applications"; do
+    if [[ -x "$app_dir/Visual Studio Code.app/Contents/Resources/app/bin/code" ]]; then
+      path+=("$app_dir/Visual Studio Code.app/Contents/Resources/app/bin")
+      break
+    fi
+  done
+  unset app_dir
+fi
+
 # Android SDK / ADB
 () {
   local sdk_dir="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"

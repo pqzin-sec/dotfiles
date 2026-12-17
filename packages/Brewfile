@@ -1,19 +1,16 @@
+instance_eval File.read(File.join(__dir__, "Brewfile.zsh"))
+
 # CLI / Dev tools
 brew "docker"
 brew "fastfetch"
 brew "nmap"
-brew "openvpn"
 brew "tree"
 brew "wget"
 brew "pipx"
-brew "bat"
-brew "eza"
 
 # Android / Java
 brew "apktool"
 brew "jadx"
-brew "openjdk"
-cask "android-platform-tools"
 
 # Blutter build dependencies
 brew "cmake"
@@ -23,18 +20,14 @@ brew "icu4c"
 brew "capstone"
 
 # Languages / runtimes
-brew "node"
 brew "php"
 brew "pnpm"
-brew "python"
 brew "rust"
 brew "go"
 
 # Apps
 cask "iterm2"
-cask "visual-studio-code"
 cask "burp-suite"
 
 # Fonts
-cask "font-hack-nerd-font"
 cask "font-fira-code"

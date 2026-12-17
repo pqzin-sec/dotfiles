@@ -14,6 +14,18 @@ bash install.sh
 
 Abra um novo terminal para carregar o Zsh e selecione o perfil **Dotfiles** no iTerm2. O instalador vincula as configurações ao repositório e guarda uma cópia dos arquivos que substitui.
 
+### Instalar só o Zsh
+
+Na raiz do repositório, execute `bash zsh/install.sh` e abra outro terminal. Se o macOS solicitar as Command Line Tools, conclua a instalação e rode o comando novamente.
+
+O script usa o Zsh e o curl do macOS e o Git das Command Line Tools. Ele instala o Homebrew se necessário e inclui bat, eza, OpenVPN, Python, Node.js, OpenJDK, Android Platform Tools, VS Code e Hack Nerd Font. Selecione a fonte no terminal para ver os ícones. As funções que usam APKTool, JD-GUI, Blutter ou Frida dependem de configuração separada.
+
+### Quando outra conta administra o Homebrew
+
+Se faltar permissão de escrita ou a instalação falhar, o instalador verifica quais pacotes ainda faltam. A última linha mostra um único comando para a conta com permissão no Homebrew. Por exemplo, se faltarem apenas bat e eza, o comando será `brew install bat eza`.
+
+Execute o comando exibido sem `sudo`. Depois, volte à sua conta e repita a instalação original. Se todos os pacotes já estiverem disponíveis e o diretório do Homebrew for somente leitura, o script continua sem atualizar pacotes. Fontes instaladas na pasta pessoal da outra conta podem precisar de instalação local.
+
 ## O que tem no macOS
 
 - **Homebrew e pipx** — aplicativos, fontes, linguagens e ferramentas de linha de comando.

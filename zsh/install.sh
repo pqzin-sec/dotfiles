@@ -9,15 +9,17 @@ source "$ZSH_DIR/../link-config.sh"
 
 echo "==> Configurando Zsh"
 
-command -v git >/dev/null 2>&1 || {
-  echo "Erro: git não está instalado."
-  exit 1
-}
+export PATH="$PATH:/usr/bin:/bin:/usr/sbin:/sbin"
+if [[ ${1:-} != --packages-installed ]]; then
+  bash "$ZSH_DIR/../packages/install.sh" --zsh
+fi
 
-command -v curl >/dev/null 2>&1 || {
-  echo "Erro: curl não está instalado."
-  exit 1
-}
+for tool in zsh git curl; do
+  command -v "$tool" >/dev/null || {
+    echo "Erro: $tool não encontrado no macOS." >&2
+    exit 1
+  }
+done
 
 # Instala Oh My Zsh se ainda não existir
 if [[ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
